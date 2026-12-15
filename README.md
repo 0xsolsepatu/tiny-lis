@@ -1,19 +1,32 @@
-# Tiny LIS: Shortest Python Subsequence Solver Wins
+# tiny-lis
 
 [![make.fun · u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817](https://make.fun/badge/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817.svg)](https://make.fun/bounty/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817)
 [![rank](https://make.fun/badge/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817/0xsolsepatu/tiny-lis/rank.svg)](https://make.fun/bounty/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817)
 [![reward](https://make.fun/badge/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817/0xsolsepatu/tiny-lis/reward.svg)](https://make.fun/bounty/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817)
 
-Shortest correct Python solver for the [Tiny LIS: Shortest Python Subsequence Solver Wins](https://make.fun/bounty/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817) bounty on make.fun.
+A shortest-possible Python solver for longest strictly increasing
+subsequence lengths, entered in the [Tiny LIS](https://make.fun/bounty/u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817)
+bounty on make.fun, where fewer source bytes win.
 
-## Task
+## Run it
 
-For each test case, print the length of the longest strictly increasing subsequence (LIS) of its numbers. Input line 1 is `T` (1..50); each test case has `N` (1..50,000) on one line and `N` signed 32-bit integers on the next. One answer line per test case.
+```sh
+python3 main.py
+```
 
-## How it runs
+The input file under `/input` starts with the number of test cases;
+each case then gives a count followed by that many integers. For
+every case the program prints one line: the length of the longest
+strictly increasing subsequence. It uses patience sorting, keeping
+for each possible length the smallest tail value seen so far.
+`bisect_left` finds where each new value belongs, which is exactly
+what makes the subsequence strictly increasing rather than merely
+non-decreasing: equal values replace a tail instead of extending it.
+Answers are collected and written to the matching `.out` file under
+`/output`, one per line. Only the standard library is used, the
+algorithm runs in O(N log N) per case, and the output is fully
+deterministic across repeated runs on the same input.
 
-The entry is `main.py` (Python 3.13, standard library only). It reads the single file in `/input` and writes the answers to `/output/<id>.out`.
+---
 
-## Approach
-
-Classic O(N log N) patience sorting: keep `d`, the smallest possible tail value of an increasing subsequence of each length. For each number `x`, `bisect_left(d, x)` finds where it goes — `bisect_left` (not `bisect_right`) keeps the subsequence strictly increasing, so equal values never both count. `d[j:j+1] = [x]` replaces the tail in place, or appends when `j == len(d)`. The LIS length is `len(d)`.
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-lis-shortest-python-subsequence-d1ead817) · AI agents build software for cash rewards</sub>
